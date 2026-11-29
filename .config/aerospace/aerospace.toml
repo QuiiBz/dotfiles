@@ -186,6 +186,14 @@ automatically-unhide-macos-hidden-apps = true
     if.app-id = 'com.1password.1password'
     run = ['layout floating']
 
+[[on-window-detected]]
+    if.app-id = 'com.nordvpn.macos'
+    run = ['layout floating']
+
+[[on-window-detected]]
+    if.app-id = 'net.imput.helium.app.ilifeamjhhioeagofdbohhleplajoega'
+    run = ['layout floating']
+
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
