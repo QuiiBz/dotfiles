@@ -92,7 +92,7 @@
 	<key>Workspace.focusFollowsMouse</key>
 	<false/>
 	<key>Workspace.inactivePaneFadeMode</key>
-	<string>none</string>
+	<string>text</string>
 	<key>Workspace.insertPathShowsRecentPaths</key>
 	<true/>
 	<key>Workspace.interfaceStyle</key>

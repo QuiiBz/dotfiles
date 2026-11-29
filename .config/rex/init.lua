@@ -318,6 +318,12 @@ rex.action({
   end,
 })
 
+local terminal_font_size = "client.setting.terminal.typography.size"
+rex.bind("cmd+=", terminal_font_size, { increase = 2 })
+rex.bind("shift+cmd+=", terminal_font_size, { increase = 2 })
+rex.bind("cmd+-", terminal_font_size, { decrease = 2 })
+rex.bind("shift+cmd+[Digit0]", terminal_font_size, { value = 15 })
+
 local function bind(key, action, arguments)
   rex.bind("ctrl+a>" .. key, action, arguments)
 end
