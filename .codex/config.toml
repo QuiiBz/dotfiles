@@ -16,6 +16,7 @@ service_tier = "priority"
 [features]
 prevent_idle_sleep = true
 daemon_auto_start = false
+apps = false
 
 [features.context_management]
 experimental_mode = true
@@ -198,6 +199,28 @@ enabled = false
 path = "/Users/tom/.codex/skills/.system/skill-installer/SKILL.md"
 enabled = false
 
-[mcp_servers.datadog]
-url = "https://mcp.datadoghq.com/v1/mcp"
+[projects."/Users/tom/dev/dotfiles"]
+trust_level = "trusted"
+
+[projects."/Users/tom/dev/agent"]
+trust_level = "trusted"
+
+[projects."/Users/tom/dev/lab"]
+trust_level = "trusted"
+
+[projects."/Users/tom/dev/sherif"]
+trust_level = "trusted"
+
+[projects."/Users/tom/dev/chief"]
+trust_level = "trusted"
+
+[projects."/Users/tom/dev/monocode"]
+trust_level = "trusted"
+
+[hooks.state]
+
+[hooks.state."/Users/tom/.codex/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:89353540103d18934f6410dcd87e6005696acbe38f5342ea043a8a1e5dcb2483"
+
+[hooks.state."/Users/tom/.codex/hooks.json:post_tool_use:0:0"]
 
