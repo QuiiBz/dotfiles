@@ -83,6 +83,8 @@
 	</data>
 	<key>Workspace.darkThemeID</key>
 	<string>custom-5A52BE4C-97A1-416D-B518-B6B04C877298</string>
+	<key>Workspace.experiments.isAdvancedAppearanceEnabled</key>
+	<true/>
 	<key>Workspace.experiments.isQuickTerminalEnabled</key>
 	<true/>
 	<key>Workspace.experiments.usesNewQuickSwitcher</key>
@@ -101,10 +103,23 @@
 	<string>merino-light</string>
 	<key>Workspace.paneDensity</key>
 	<string>compact</string>
+	<key>Workspace.playsProgramActivitySounds</key>
+	<false/>
 	<key>Workspace.prefersGeneratedTitles</key>
 	<true/>
 	<key>Workspace.preservesWindowWidthOnSidebarToggle</key>
 	<true/>
+	<key>Workspace.programActivitySoundVolume</key>
+	<real>2.0</real>
+	<key>Workspace.programActivityStatusPreferences</key>
+	<data>
+	eyJibG9ja2VkIjp7InNvdW5kIjoiYXR0ZW50aW9uIiwiaXNFbmFibGVkIjp0cnVlLCJz
+	aG93c0luVGFicyI6dHJ1ZSwiYmFkZ2VzRG9ja0ljb24iOnRydWUsInBsYXlzU291bmQi
+	OnRydWUsInNob3dzTm90aWZpY2F0aW9uIjp0cnVlfSwid29ya2luZyI6eyJzb3VuZCI6
+	ImxvYWRpbmciLCJpc0VuYWJsZWQiOnRydWUsInNob3dzSW5UYWJzIjp0cnVlLCJiYWRn
+	ZXNEb2NrSWNvbiI6ZmFsc2UsInBsYXlzU291bmQiOmZhbHNlLCJzaG93c05vdGlmaWNh
+	dGlvbiI6ZmFsc2V9fQ==
+	</data>
 	<key>Workspace.quickTerminalHidesDuringScreenSharing</key>
 	<false/>
 	<key>Workspace.quickTerminalStyle</key>
@@ -119,6 +134,8 @@
 	<false/>
 	<key>Workspace.showsProgramStatusInTabs</key>
 	<true/>
+	<key>Workspace.showsSpecularHighlights</key>
+	<false/>
 	<key>Workspace.sidebarPosition</key>
 	<string>left</string>
 	<key>Workspace.sidebarShowsActivity</key>
@@ -127,6 +144,8 @@
 	<false/>
 	<key>Workspace.sidebarSwipe</key>
 	<string>off</string>
+	<key>Workspace.smoothResizeEnabled</key>
+	<true/>
 	<key>Workspace.tabBarEdge</key>
 	<string>top</string>
 	<key>Workspace.tabIconColorMode</key>
@@ -140,9 +159,9 @@
 	<key>Workspace.tabsFillAvailableSpace</key>
 	<false/>
 	<key>Workspace.terminalCopyAnimation</key>
-	<false/>
-	<key>Workspace.terminalCopyOnSelect</key>
 	<true/>
+	<key>Workspace.terminalCopyOnSelect</key>
+	<false/>
 	<key>Workspace.terminalCursorStyle</key>
 	<string>bar</string>
 	<key>Workspace.terminalCursorStyleForced</key>
@@ -179,9 +198,17 @@
 	<true/>
 	<key>Workspace.toolbarBehavior</key>
 	<string>alwaysShow</string>
+	<key>Workspace.usesAdvancedCustomization</key>
+	<true/>
+	<key>Workspace.usesInactiveWindowStyles</key>
+	<false/>
 	<key>Workspace.usesPaneGlass</key>
 	<true/>
 	<key>Workspace.usesStandardInactiveWindowPaneStyles</key>
 	<false/>
+	<key>Workspace.windowBlurPercent</key>
+	<integer>20</integer>
+	<key>Workspace.windowTransparencyPercent</key>
+	<integer>25</integer>
 </dict>
 </plist>
