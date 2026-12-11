@@ -88,12 +88,10 @@ _update_tmux_context() {
     local kube_context=""
     local config_line
     local status_context=""
-    local -a kube_config_files
 
-    IFS=':' read -rA kube_config_files <<< "$kube_config_paths"
-    for kube_config_path in "${kube_config_files[@]}"; do
+    for kube_config_path in "${(@s.:.)kube_config_paths}"; do
       [[ -r "$kube_config_path" ]] || continue
-      while IFS= read -r config_line; do
+      for config_line in "${(@f)$(<"$kube_config_path")}"; do
         [[ "$config_line" == current-context:* ]] || continue
         kube_context="${config_line#current-context:}"
         kube_context="${kube_context#"${kube_context%%[![:space:]]*}"}"
@@ -101,7 +99,7 @@ _update_tmux_context() {
         kube_context="${kube_context#\"}"
         kube_context="${kube_context%\"}"
         break 2
-      done < "$kube_config_path"
+      done
     done
 
     aws_profile="${aws_profile//\#/##}"
@@ -294,6 +292,11 @@ wt() {
 
 autoload -Uz compinit
 compinit -C
+completion_dump="${ZDOTDIR:-$HOME}/.zcompdump"
+if [[ -f "$completion_dump" && ( ! -e "$completion_dump.zwc" || "$completion_dump" -nt "$completion_dump.zwc" ) ]]; then
+  zcompile "$completion_dump"
+fi
+unset completion_dump
 
 # Plugins
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
