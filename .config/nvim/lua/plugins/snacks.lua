@@ -91,57 +91,72 @@ return {
       },
     },
     config = function(_, opts)
+      -- Rex supports Kitty graphics without Unicode placeholders: https://github.com/folke/snacks.nvim/issues/3008
+      table.insert(require('snacks.image.terminal').envs(), 1, {
+        name = 'rex',
+        terminal = 'rex',
+        env = { TERM_PROGRAM = '^[Rr]ex$' },
+        supported = true,
+        placeholders = false,
+      })
       require('snacks').setup(opts)
 
-      local function attach_image(buf)
-        local buf_name = vim.api.nvim_buf_get_name(buf)
-        local src = buf_name:match('^minifiles://%d+/(.+)$')
-        if src then
-          if not Snacks.image.supports_file(src) then
-            return
-          end
-
-          -- mini.files uses a 1-line placeholder for binary files; seed more
-          -- lines so its preview window keeps enough height for image rendering.
-          local lines = {}
-          for _ = 1, math.max(10, vim.o.lines - vim.o.cmdheight - 4) do
-            lines[#lines + 1] = ''
-          end
-          vim.bo[buf].modifiable = true
-          vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
-          vim.bo[buf].modifiable = false
-          vim.bo[buf].modified = false
-
-          Snacks.image.buf.attach(buf, { src = src })
-          return
-        end
-
-        Snacks.image.buf.attach(buf)
-      end
-
-      -- Fix images in buffers disappearing after switching away and back
+      local group = vim.api.nvim_create_augroup('snacks-image-reattach', { clear = true })
       vim.api.nvim_create_autocmd('BufWinEnter', {
-        group = vim.api.nvim_create_augroup('snacks-image-reattach', { clear = true }),
+        group = group,
         pattern = '*.' .. table.concat(Snacks.image.config.formats, ',*.'),
         callback = function(event)
-          attach_image(event.buf)
+          if not vim.startswith(event.match, 'minifiles://') then
+            Snacks.image.buf.attach(event.buf)
+          end
         end,
       })
 
-      -- Add image preview in mini.files
+      -- mini.files measures the buffer immediately after this event.
       vim.api.nvim_create_autocmd('User', {
-        group = 'snacks-image-reattach',
+        group = group,
         pattern = 'MiniFilesBufferUpdate',
         callback = function(event)
-          local buf = event.data and event.data.buf_id
-          if not buf then
+          local buf = event.data.buf_id
+          local src = vim.api.nvim_buf_get_name(buf):match('^minifiles://%d+/(.+)$')
+          if src and Snacks.image.supports(src) and vim.fn.isdirectory(src) == 0 then
+            vim.b[buf].image_src = src
+            vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.fn['repeat']({ '' }, vim.o.lines))
+            vim.bo[buf].modified = false
+          end
+        end,
+      })
+
+      -- mini.files reuses the preview window without triggering BufWinLeave.
+      vim.api.nvim_create_autocmd('User', {
+        group = group,
+        pattern = 'MiniFilesWindowUpdate',
+        callback = function(event)
+          local win, buf = event.data.win_id, event.data.buf_id
+          local previous = vim.w[win].image_buf
+          if previous == buf then
             return
           end
-          vim.schedule(function()
-            if vim.api.nvim_buf_is_valid(buf) then
-              attach_image(buf)
-            end
-          end)
+          if previous then
+            Snacks.image.placement.clean(previous)
+            vim.w[win].image_buf = nil
+          end
+
+          local src = vim.b[buf].image_src
+          if not src then
+            return
+          end
+          vim.w[win].image_buf = buf
+          local preview = Snacks.image.placement.new(buf, src, { inline = true, auto_resize = true })
+
+          -- Snacks counts the tabline twice for editor-relative windows in Rex.
+          function preview:render_fallback(state)
+            local row, col = unpack(vim.api.nvim_win_get_position(win))
+            Snacks.image.terminal.set_cursor({ row + 2, col + 1 })
+            Snacks.image.terminal.request({
+              a = 'p', i = self.img.id, p = self.id, C = 1, c = state.loc.width, r = state.loc.height,
+            })
+          end
         end,
       })
     end,
