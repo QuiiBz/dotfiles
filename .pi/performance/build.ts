@@ -215,13 +215,13 @@ try {
               contents = contents.replace(marker, "function commandExists(cmd) { return Bun.which(cmd) !== null; }");
             }
             if (path === join(packageDir, "dist/modes/interactive/interactive-mode.js")) {
-              const marker = "this.ui.renderNow();\n        void loadAllHighlightLanguages()";
-              if (!contents.includes(marker)) throw new Error("Pi's startup sequence changed; update the build script");
+              const marker = "this.ui.renderNow();";
+              if (contents.indexOf(marker) === -1 || contents.indexOf(marker) !== contents.lastIndexOf(marker))
+                throw new Error("Pi's startup sequence changed; update the build script");
               contents = contents.replace(
                 marker,
-                `this.ui.renderNow();
-              if (process.env.PI_STARTUP_READY === "1") process.stderr.write("PI_STARTUP_READY\\n");
-              void loadAllHighlightLanguages()`,
+                `${marker}
+              if (process.env.PI_STARTUP_READY === "1") process.stderr.write("PI_STARTUP_READY\\n");`,
               );
             }
             return { contents, loader: path.endsWith("ts") ? "ts" : "js" };
