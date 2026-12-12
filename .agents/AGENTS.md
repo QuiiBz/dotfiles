@@ -1,7 +1,8 @@
 ## Guidelines
 
 Be extremely concise in your responses. Always answer in ASD-STE100 Simplified Technical English.
-Do not create commits or push code unless explicitly asked to do so. When asked to open PRs, always create then in draft without any PR description and lowercase title, following the convention of previous commits.
+Do not create commits or push code unless explicitly asked to do so. When asked to open PRs, always create then in draft without any PR description and lowercase title, following the convention of previous commits, and do no monitor their CI.
+Always work in the current directory, without using a worktree, unless explicitly asked to do so.
 
 ## Coding style
 
