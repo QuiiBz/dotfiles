@@ -318,11 +318,25 @@ rex.action({
   end,
 })
 
-local terminal_font_size = "client.setting.terminal.typography.size"
-rex.bind("cmd+=", terminal_font_size, { increase = 2 })
-rex.bind("shift+cmd+=", terminal_font_size, { increase = 2 })
-rex.bind("cmd+-", terminal_font_size, { decrease = 2 })
-rex.bind("shift+cmd+[Digit0]", terminal_font_size, { value = 15 })
+local function register_font_action(name, title, arguments)
+  rex.action({
+    name = name,
+    title = title,
+    repeats = arguments.value == nil,
+    run = function()
+      rex.client.queue("client.setting.terminal.typography.size", arguments)
+      -- A pane with its own zoom must return to the shared font size.
+      rex.client.queue("client.font.reset")
+    end,
+  })
+end
+
+register_font_action("increase_font_size", "Increase Font Size in All Panes", { increase = 2 })
+register_font_action("decrease_font_size", "Decrease Font Size in All Panes", { decrease = 2 })
+register_font_action("reset_font_size", "Reset Font Size in All Panes", { value = 15 })
+rex.bind("cmd+=", "increase_font_size")
+rex.bind("cmd+-", "decrease_font_size")
+rex.bind("shift+cmd+[Digit0]", "reset_font_size")
 
 local function bind(key, action, arguments)
   rex.bind("ctrl+a>" .. key, action, arguments)
