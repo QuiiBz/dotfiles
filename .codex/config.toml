@@ -1,4 +1,4 @@
-model = "gpt-6.1-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 model_verbosity = "low"
 model_reasoning_summary = "none"
