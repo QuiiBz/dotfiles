@@ -14,9 +14,26 @@ alias k="kubectl"
 alias kk6="kubectl -n k6-operator-system"
 alias tf="terraform"
 alias ts="tailscale"
-alias npm="sfw npm"
-alias pnpm="sfw pnpm"
-alias bun="sfw bun"
+
+# Use sfw for package-fetching commands
+_sfw_wrap() {
+  local package_manager="$1"
+  shift
+  local argument
+  for argument in "$@"; do
+    case "$argument" in
+      install|i|ci|add|update|up|upgrade|uninstall|un|remove|rm|link|unlink|exec|x|dlx|create|init|import|fetch|install-test|it|install-ci-test|cit|audit)
+        command sfw "$package_manager" "$@"
+        return
+        ;;
+    esac
+  done
+  command "$package_manager" "$@"
+}
+npm() { _sfw_wrap npm "$@"; }
+pnpm() { _sfw_wrap pnpm "$@"; }
+yarn() { _sfw_wrap yarn "$@"; }
+bun() { _sfw_wrap bun "$@"; }
 
 # Paths
 export PATH="/Users/tom/Library/Python/3.10/bin:$PATH"
