@@ -33,8 +33,11 @@ gui:
     - [branches, tags]
     - [commits]
     - [stash]
+  separateStagedAndUnstagedFiles: false
 git:
-  branchLogCmd: git log --graph --color=always --abbrev-commit --decorate --date=relative {{branchName}} -- # default command but without `--pretty=medium` to inherit my ~/.gitconfig setting
+  branchLogs:
+    - customLogCommand: git log --graph --color=always --abbrev-commit --decorate --date=relative {{branchName}} -- # default command but without `--pretty=medium` to inherit my ~/.gitconfig setting
+    - {}
   autoFetch: false
   overrideGpg: true
   diffRenderers:
