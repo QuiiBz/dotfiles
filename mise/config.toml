@@ -173,7 +173,7 @@ description = "Sync dotfiles and update tools"
 run = [
   # Dotfiles
   "cd ~/dev/dotfiles && git pull --rebase",
-  "mise self-update",
+  "mise self-update --yes",
   "mise bootstrap --yes --force-dotfiles",
   "mise upgrade",
   "mise prune --yes",
